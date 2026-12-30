@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Search GitHub profiles, explore public repositories and compare developers with DevDetective.">
+  <meta name="theme-color" content="#10121b">
+  <title>DevDetective — Developer Intelligence</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to search</a>
+  <header class="header">
+    <div class="header-inner">
+      <a href="./" class="brand" aria-label="DevDetective home">
+        <span class="brand-mark" aria-hidden="true">&gt;_</span>
+        <span>dev<span class="brand-accent">detective</span></span>
+      </a>
+      <div class="header-actions">
+        <a class="header-link" href="https://docs.github.com/en/rest" target="_blank" rel="noopener noreferrer">API documentation <span aria-hidden="true">↗</span></a>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to light mode"><span id="theme-symbol" aria-hidden="true">☀</span><span id="theme-label">Light mode</span></button>
+      </div>
+    </div>
+  </header>
+  <main id="main" class="container" tabindex="-1">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-copy">
+        <h1 id="page-title">Discover developers.<br class="desktop-break"> <span>Explore GitHub.</span></h1>
+        <p>Discover GitHub profiles, inspect recent repositories and compare public repository stars — all in one workspace.</p>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orbit orbit-three"></div>
+        <div class="orbit-core"><span>&gt;_</span></div>
+        <span class="orbit-node node-one"></span><span class="orbit-node node-two"></span><span class="orbit-node node-three"></span>
+        <div class="float-card float-top"><span class="mini-mark">@</span></div>
+        <div class="float-card float-bottom"><span class="mini-mark">★</span></div>
+      </div>
+    </section>
+    <section class="search-panel" aria-labelledby="search-title">
+      <div class="search-top">
+        <div><h2 id="search-title">Developer explorer</h2><p class="section-note" id="mode-description">Find a public GitHub profile by username.</p></div>
+        <div class="mode-picker" role="group" aria-label="Search mode">
+          <button type="button" id="mode-search" aria-pressed="true">Profile search</button>
+          <button type="button" id="mode-battle" aria-pressed="false">Battle mode</button>
+        </div>
+      </div>
+      <form id="search-form" class="search-form" novalidate>
+        <div class="field">
+          <label for="username">GitHub username</label>
+          <div class="input-wrap"><span class="search-icon" aria-hidden="true"></span><input type="text" id="username" name="username" maxlength="39" placeholder="Enter username, e.g. octocat" autocomplete="off" spellcheck="false" required aria-describedby="input-error"></div>
+        </div>
+        <button class="button primary" id="search-submit" type="submit">Search profile <span aria-hidden="true">→</span></button>
+      </form>
+      <form id="battle-form" class="battle-form" novalidate hidden>
+        <div class="field"><label for="user-one">First developer</label><div class="input-wrap"><span class="at-icon" aria-hidden="true">@</span><input id="user-one" name="user-one" maxlength="39" placeholder="e.g. octocat" autocomplete="off" spellcheck="false" required aria-describedby="input-error"></div></div>
+        <div class="versus" aria-hidden="true">VS</div>
+        <div class="field"><label for="user-two">Second developer</label><div class="input-wrap"><span class="at-icon" aria-hidden="true">@</span><input id="user-two" name="user-two" maxlength="39" placeholder="e.g. torvalds" autocomplete="off" spellcheck="false" required aria-describedby="input-error"></div></div>
+        <button class="button primary" id="battle-submit" type="submit">Compare developers <span aria-hidden="true">→</span></button>
+      </form>
+      <p id="input-error" class="input-error" role="alert" hidden></p>
+      <div id="examples" class="examples"><span>Try a profile:</span><button type="button" data-user="octocat">@octocat</button><button type="button" data-user="torvalds">@torvalds</button><button type="button" data-user="gaearon">@gaearon</button></div>
+    </section>
+    <p id="announcement" class="sr-only" role="status" aria-live="polite"></p>
+    <section id="results" aria-label="Search results" aria-busy="false">
+      <div id="loading" class="state-panel" hidden>
+        <span class="spinner" aria-hidden="true"></span>
+        <h2>Loading GitHub data…</h2><p id="loading-message">Fetching public profile information.</p>
+        <button type="button" class="button secondary" id="cancel">Cancel request</button>
+      </div>
+      <div id="error" class="state-panel error-state" hidden>
+        <span class="state-icon error-icon" aria-hidden="true">!</span>
+        <h2 id="error-title">Unable to load data</h2><p id="error-message"></p>
+        <button type="button" class="button secondary" id="retry">Try again</button>
+      </div>
+      <div id="idle" class="state-panel idle-state" hidden>
+        <span class="state-icon idle-icon" aria-hidden="true"><span class="search-icon"></span></span>
+        <h2 id="idle-title">Search for a developer</h2><p id="idle-message">Enter a GitHub username to view their public profile.</p>
+      </div>
+      <div id="profile-results" class="profile-layout" hidden></div>
+      <div id="battle-results" class="battle-layout" hidden></div>
+    </section>
+    <footer class="footer"><span>DevDetective <span class="footer-separator">/</span> Core Sprint 3</span><span class="source-label"><span class="source-dot" aria-hidden="true"></span> Public GitHub REST API</span></footer>
+  </main>
+  <script type="module" src="script.js"></script>
+</body>
+</html>
